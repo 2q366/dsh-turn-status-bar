@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "状态条",
+    "description": "在输入框上方显示一条状态条：工作/闲聊模式、今日进度与下一步，可点按钮、手动编辑或由助手调用 set_status 修改。每轮真人消息时向模型注入一行隐藏状态（本机实时时间、模式、进度与下一步）；支持 workspace / session / global 三种作用域，数据按天保存在本机 .dsh/data/status-bar。"
+  }
+}

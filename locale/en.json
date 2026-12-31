@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Turn status bar",
+    "description": "Shows a status bar above the message composer with a work/chat mode toggle, today's progress and next step, editable by button, by hand or through the assistant's set_status tool. On each user turn one hidden status line is injected into the model context (real local time, mode, progress, next step). Supports workspace, session and global scopes; data is stored per day on this machine under .dsh/data/status-bar."
+  }
+}

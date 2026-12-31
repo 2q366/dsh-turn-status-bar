@@ -99,3 +99,11 @@ dsh plugin --profile desktop add github:2q366/dsh-turn-status-bar
 - 默认 `workspace` 作用域下，同一工作目录的其他会话共享同一份状态（设计如此）。
 - 当前在根路径部署（如 `http://127.0.0.1:52971/`）正常；若部署在子路径且 `document.baseURI` 不以 `/` 结尾，客户端相对 URL 解析需补 `/`。
 - 注入行时间精确到分钟；`set_status` 写入后到面板可见有最多约 3 秒轮询延迟。
+
+## 展示图（界面示意）
+
+以下为 AI 生成的界面示意，并非实际运行截图；实际界面以安装后的效果为准。
+
+![对话输入框上方的状态条示意](assets/screenshots/01-status-bar-in-chat.png)
+
+![状态条特写示意](assets/screenshots/02-status-bar-closeup.png)
