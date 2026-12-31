@@ -22,7 +22,7 @@
 ### 方式一：从 GitHub 安装（推荐）
 
 ```bash
-dsh plugin --profile desktop add github:2q366/dsh-plugin-status-bar
+dsh plugin --profile desktop add github:2q366/dsh-turn-status-bar
 ```
 
 首次安装若提示构建批准（`allowBuilds`），按提示把对应 key 写入 profile 的 `pnpm-workspace.yaml` 后重试。想锁定版本可加 `#<commit-sha>`。
@@ -32,16 +32,16 @@ dsh plugin --profile desktop add github:2q366/dsh-plugin-status-bar
 解压或克隆到一个固定位置（桌面版以 pnpm `link:` 本地目录方式安装，装好后别移动或删除）。
 
 - **桌面版（已实测）**：插件页 → 添加插件 → 填本目录的绝对路径。装好立即生效（热更新），无需重启；当前安装到 `desktop` profile。
-  - 卸载：插件页移除，或用插件管理 `remove_bundle` 移除 `dsh-plugin-status-bar`。
+  - 卸载：插件页移除，或用插件管理 `remove_bundle` 移除 `dsh-turn-status-bar`。
   - 移动/删除本目录后插件会失效，需要重新添加或还原。
 - **命令行（web profile，本机未单独实测）**：
 
         dsh --version        # 需要 0.3.0-rc.5 及以上的 0.3.x / 0.4.x
-        dsh plugin --profile web add C:\tools\dsh-plugin-status-bar
+        dsh plugin --profile web add C:\tools\dsh-turn-status-bar
         dsh web              # 已在运行的话先关掉再启动
 
   - 命令行安装需要 pnpm（`npm i -g pnpm`）。
-  - 卸载：`dsh plugin --profile web remove dsh-plugin-status-bar`
+  - 卸载：`dsh plugin --profile web remove dsh-turn-status-bar`
 
 依赖说明：运行时的 `@deepseek-ai/*`（cordis、dsh-llm、dsh-tools、dsh-home-paths、dsh-client-connection）由 DSH 宿主提供，插件以 `peerDependencies` 声明。本地链接安装时 pnpm 可能提示无法解析 linked package 的 peerDependencies，属正常现象，宿主运行时会解析，不影响加载。若以后发布到 npm registry 安装，请确认 `@deepseek-ai/*` 不被打进插件自己的 `node_modules`，避免模块双实例。
 

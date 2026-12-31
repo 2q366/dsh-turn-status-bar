@@ -1,5 +1,5 @@
 - insert:
     - id: status-bar
-      name: dsh-plugin-status-bar
+      name: dsh-turn-status-bar
       config:
         scope: workspace # workspace | session | global
