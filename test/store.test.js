@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createStore, renderStatus, scopeDir } from '../lib/store.js'
+import { createScopeSetting, createStore, renderStatus, scopeDir } from '../lib/store.js'
 
 const tmp = () => mkdtempSync(join(tmpdir(), 'dsb-'))
 const day1 = new Date(2026, 11, 26, 9, 5)
@@ -54,4 +54,21 @@ test('长度上限按字段计算：进度、下一步各 200 字，整行可超
   assert.equal(line.includes('\n'), false)
   assert.equal(line, '【当前状态】2026-12-26（周六）09:05 ｜ 闲聊 ｜ 进度：' + '甲'.repeat(200) + ' ｜ 下一步：' + '乙'.repeat(200))
   assert.equal(line.length, 443)
+})
+
+test('createScopeSetting：没有文件时用默认值，非法文件回退默认值', () => {
+  const dir = tmp()
+  assert.equal(createScopeSetting(() => join(dir, 'none.json'), 'session').get(), 'session')
+  assert.equal(createScopeSetting(() => join(dir, 'none.json'), 'bad').get(), 'workspace')
+  writeFileSync(join(dir, 'bad.json'), JSON.stringify({ scope: 'nope' }))
+  assert.equal(createScopeSetting(() => join(dir, 'bad.json'), 'session').get(), 'session')
+})
+test('createScopeSetting：set 后 get 返回新值并创建目录；非法值抛错', () => {
+  const dir = tmp()
+  const setting = createScopeSetting(() => join(dir, 'sub', 'scope.json'), 'workspace')
+  setting.set('session')
+  assert.equal(setting.get(), 'session')
+  setting.set('global')
+  assert.equal(setting.get(), 'global')
+  assert.throws(() => setting.set('bad'))
 })

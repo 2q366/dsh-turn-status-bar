@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Turn status bar",
-    "description": "Shows a status bar above the message composer with a work/chat mode toggle, today's progress and next step, editable by button, by hand or through the assistant's set_status tool. On each user turn one hidden status line is injected into the model context (real local time, mode, progress, next step). Supports workspace, session and global scopes; data is stored per day on this machine under .dsh/data/status-bar."
+    "description": "Shows a status bar above the composer with work/chat mode, today's progress and next step, editable by button, by hand or through the assistant's set_status tool (right after installing, the model will not fill it in on its own — tell it once, e.g. progress and next step, and it calls set_status). A scope selector on the bar switches immediately between workspace (shared within one workspace, separate across workspaces), session (one per conversation) and global (shared everywhere), and the choice is saved on this machine; the mode is kept per scope as well, and states saved under global are not carried over when you switch to workspace or session — enter them once again. On each user turn one hidden line with real local time, mode, progress and next step is injected into the model context; data is stored per day on this machine under .dsh/data/status-bar."
   }
 }

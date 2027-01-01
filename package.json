@@ -1,6 +1,6 @@
 {
   "name": "dsh-turn-status-bar",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "状态条：每轮注入本机时间、模式、今日进度与下一步",
   "author": "2q366",
   "license": "MIT",
